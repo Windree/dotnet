@@ -10,8 +10,11 @@ function stop() {
 trap stop EXIT
 
 dotnet dev-certs https &&
-  cd /data/App &&
-  npm -C "Node" install &&
+  cd /data/ &&
+  dotnet build WebAppNpm.esproj &&
+  dotnet build WebAppStyles.esproj &&
+  dotnet build WebAppScripts.esproj &&
+  cd /data/WebAppCore &&
   dotnet nuget locals --clear all &&
-  dotnet restore &&
-  dotnet watch --non-interactive
+  dotnet restore WebAppCore.csproj &&
+  dotnet watch --non-interactive --project WebAppCore.csproj run -- --project WebAppCore.csproj
