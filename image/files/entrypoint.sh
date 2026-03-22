@@ -16,5 +16,5 @@ dotnet dev-certs https &&
   dotnet build WebAppScripts.esproj &&
   cd /data/WebAppCore &&
   dotnet nuget locals --clear all &&
-  dotnet restore WebAppCore.csproj &&
-  dotnet watch --non-interactive --project WebAppCore.csproj run -- --project WebAppCore.csproj
+  dotnet restore &&
+  dotnet watch --non-interactive
